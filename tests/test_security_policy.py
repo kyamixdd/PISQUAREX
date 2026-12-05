@@ -1,6 +1,5 @@
 import json
 import socket
-from urllib.request import urlopen as urllib_urlopen
 
 import pytest
 
@@ -79,17 +78,9 @@ def test_approval_requirements_are_configurable_but_privileged_stays_gated(tmp_p
 
 def test_local_application_launch_waits_for_readiness_and_stops(monkeypatch, tmp_path):
     _allow_commands(monkeypatch)
+    monkeypatch.setenv("http_proxy", "http://127.0.0.1:1")
+    monkeypatch.setenv("no_proxy", "")
     workspace = Workspace(tmp_path, shutdown_behavior="stop")
-    successful_probes = 0
-
-    def track_urlopen(url, timeout):
-        nonlocal successful_probes
-        response = urllib_urlopen(url, timeout=timeout)
-        if response.status < 500:
-            successful_probes += 1
-        return response
-
-    monkeypatch.setattr("pi2x.workspace.urlopen", track_urlopen)
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
@@ -100,7 +91,6 @@ def test_local_application_launch_waits_for_readiness_and_stops(monkeypatch, tmp
         ready_timeout_seconds=10,
     )
     try:
-        assert successful_probes == 1
         assert launched["started"] is True
         assert launched["ready"] is True
         assert workspace.process_status(launched["pid"])["processes"][0]["running"] is True
@@ -109,6 +99,8 @@ def test_local_application_launch_waits_for_readiness_and_stops(monkeypatch, tmp
 
     workspace.stop_started_processes()
     assert workspace.process_status(launched["pid"])["processes"][0]["running"] is False
+    process_log = (tmp_path / launched["log_path"]).read_text(encoding="utf-8")
+    assert process_log.count('"GET / HTTP/1.1"') == 1
 
 
 def test_process_shutdown_attempts_remaining_children_after_failure(tmp_path, monkeypatch, caplog):

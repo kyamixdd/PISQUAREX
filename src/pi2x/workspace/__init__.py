@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import ClassVar
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import ProxyHandler, build_opener
 
 from ..security import PermissionManager
 
@@ -407,11 +407,15 @@ class Workspace:
         self.permissions.record("process_start", executable, "allow")
         deadline = time.monotonic() + timeout
         ready = ready_url is None
+        readiness_opener = build_opener(ProxyHandler({}))
         while ready_url and not ready and time.monotonic() < deadline:
             if process.poll() is not None:
                 break
             try:
-                with urlopen(ready_url, timeout=min(1.0, max(0.1, deadline - time.monotonic()))) as response:
+                with readiness_opener.open(
+                    ready_url,
+                    timeout=min(1.0, max(0.1, deadline - time.monotonic())),
+                ) as response:
                     ready = response.status < 500
             except HTTPError as exc:
                 ready = exc.code < 500
