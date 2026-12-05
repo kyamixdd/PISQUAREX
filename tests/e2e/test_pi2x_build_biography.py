@@ -1,8 +1,11 @@
 import asyncio
+import importlib.util
 import json
 import shutil
 import uuid
 from pathlib import Path
+
+import pytest
 
 from pi2x.core.engine import AgentEngine
 from pi2x.core.orchestrator import Orchestrator
@@ -122,7 +125,7 @@ HTML = """<!doctype html>
     <section class="fact-strip" aria-label="Project facts">
       <article><strong>62</strong><span>specialist roles</span></article>
       <article><strong>8</strong><span>core benchmark cases</span></article>
-      <article><strong>306</strong><span>tests passed locally</span></article>
+      <article><strong>302</strong><span>tests passed locally</span></article>
       <article><strong>4</strong><span>primary tool boundaries</span></article>
     </section>
 
@@ -175,11 +178,11 @@ HTML = """<!doctype html>
       <p class="section-label">05 / Current record</p>
       <h2>What the project has proven locally.</h2>
       <div class="proof-grid">
-        <article><p>Latest local suite</p><strong>306</strong><span>passed · 1 Windows-only DPAPI skip</span></article>
+        <article><p>Latest local suite</p><strong>302</strong><span>passed · 5 optional skips</span></article>
         <article><p>Browser suite</p><strong>13</strong><span>Playwright and E2E checks</span></article>
         <article><p>Provider-free self-test</p><strong>8 / 8</strong><span>core cases passed</span></article>
       </div>
-      <div class="boundary-note"><strong>Evidence boundary</strong><p>Latest local run: 306 passed, 1 Windows-only DPAPI skip on macOS with Python 3.15.2. This does not certify the configured Python 3.11–3.14 CI matrix, Windows, Linux, live providers, external MCP servers, or desktop workflow compatibility; confirm passing CI before release.</p></div>
+      <div class="boundary-note"><strong>Evidence boundary</strong><p>Latest local runs: 302 passed and 5 optional skips on macOS Python 3.11–3.14; 15 browser tests passed separately under Python 3.11. This does not certify Windows/Linux live providers, external MCP servers, or desktop workflow compatibility; confirm passing CI before release.</p></div>
     </section>
 
     <section class="closing" id="prove-it">
@@ -342,6 +345,10 @@ class BiographyProvider:
         return self.steps.pop(0)
 
 
+@pytest.mark.skipif(
+    importlib.util.find_spec("playwright") is None,
+    reason="Install the optional browser extra to run Playwright E2E tests",
+)
 def test_pi2x_builds_biography_page(monkeypatch, tmp_path):
     monkeypatch.setenv("PI2X_WRITES_ENABLED", "true")
     monkeypatch.setenv("PI2X_WRITES_CONSENT", "I_ALLOW_WORKSPACE_WRITES")

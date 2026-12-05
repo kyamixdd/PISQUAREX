@@ -40,13 +40,16 @@ The build helper creates a wheel and source archive, normalizes source-archive m
 
 `pyproject.toml` declares Python `>=3.11`. CI is configured for Python 3.11–3.14 on Ubuntu, Windows, and macOS. This configuration is a test target, not a result: platform/version compatibility is confirmed only for matrix cells whose jobs pass.
 
-Latest local full-suite run for this revision (2026-12-05, macOS, Python 3.15.2):
+Latest verified local full-suite runs for this revision (2026-12-05, macOS, ARM64):
 
-| Result | Detail |
+| Python | Result |
 |---|---|
-| 306 passed, 1 skipped | 307 tests collected; the skipped test is Windows-specific DPAPI behavior. This local run does not replace CI coverage. |
+| 3.11.18 | 302 passed, 5 skipped |
+| 3.12.16 | 302 passed, 5 skipped |
+| 3.13.18 | 302 passed, 5 skipped |
+| 3.14.10 | 302 passed, 5 skipped |
 
-	The historical Windows result predates the fixes in this revision. The current local macOS run is green but uses Python 3.15.2, which is outside the configured matrix. Python 3.11–3.14 on Ubuntu, Windows, and macOS remain unverified until their CI jobs pass; do not infer support from configuration alone.
+The browser suite passed separately under Python 3.11.18 with Playwright and Chromium: 15 passed. The 5 skipped tests are optional browser/platform cases. Python 3.15.2 remains outside the configured matrix and is additional evidence only. Ubuntu and Windows matrix cells still require GitHub Actions confirmation.
 
 The default test suite does not exercise a live remote provider, an external MCP service, or desktop interaction. Browser tests require Playwright and its browser binary; report skipped optional tests explicitly.
 

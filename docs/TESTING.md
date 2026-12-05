@@ -2,7 +2,7 @@
 
 ## Latest local result
 
-On 2026-12-05, the full suite on macOS with Python 3.15.2 collected 307 tests: **306 passed and 1 skipped**. The skipped test is Windows-specific DPAPI behavior. The full run included the browser and end-to-end tests. This is local macOS evidence, not a substitute for the configured CI matrix; Python 3.15 is not currently in that matrix. The earlier 2026-12-03 Windows/Python 3.12 run had 265 passes and 14 failures and is retained as historical baseline evidence in [Development](DEVELOPMENT.md).
+On 2026-12-05, the full suite passed on macOS ARM64 under Python 3.11, 3.12, 3.13, and 3.14: **302 passed and 5 skipped** for every supported matrix runtime. The 5 skips are optional browser/platform cases and do not represent failures in those suites. The Playwright suite passed separately: **15 passed** under Python 3.11.18. This local evidence supplements, but does not replace, GitHub Actions confirmation on Ubuntu and Windows. The earlier 2026-12-03 Windows/Python 3.12 run had 265 passes and 14 failures and is retained as historical baseline evidence in [Development](DEVELOPMENT.md).
 
 ## Run locally
 
