@@ -1,6 +1,6 @@
 import asyncio
-import importlib.util
 import json
+import os
 import shutil
 import uuid
 from pathlib import Path
@@ -346,8 +346,8 @@ class BiographyProvider:
 
 
 @pytest.mark.skipif(
-    importlib.util.find_spec("playwright") is None,
-    reason="Install the optional browser extra to run Playwright E2E tests",
+    os.environ.get("PI2X_RUN_BROWSER_INTEGRATION") != "1",
+    reason="Run this browser integration test in the browser-enabled CI job",
 )
 def test_pi2x_builds_biography_page(monkeypatch, tmp_path):
     monkeypatch.setenv("PI2X_WRITES_ENABLED", "true")

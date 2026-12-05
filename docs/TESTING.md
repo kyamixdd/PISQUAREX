@@ -20,10 +20,10 @@ Browser integration requires the optional extra and Chromium:
 ```bash
 python -m pip install -e ".[dev,browser]"
 python -m playwright install chromium
-python -m pytest -q tests/test_browser.py tests/e2e
+PI2X_RUN_BROWSER_INTEGRATION=1 python -m pytest -q tests/test_browser.py tests/e2e
 ```
 
-The E2E tests use deterministic scripted providers, temporary workspaces, and real tools; they do not call a paid or remote model. The frontend scenario requires Playwright/Chromium. It is run in a dedicated CI job with those dependencies installed. An optional-dependency skip in another job is not evidence that the browser scenario passed.
+The E2E tests use deterministic scripted providers, temporary workspaces, and real tools; they do not call a paid or remote model. The frontend scenario requires Playwright/Chromium and runs only when `PI2X_RUN_BROWSER_INTEGRATION=1` is set. CI sets this in its dedicated browser job; an optional-dependency skip in another job is not evidence that the browser scenario passed.
 
 ## Coverage map
 
