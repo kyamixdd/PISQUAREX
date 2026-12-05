@@ -406,6 +406,7 @@ class Workspace:
         self.permissions.record("process_start", executable, "allow")
         deadline = time.monotonic() + timeout
         ready = ready_url is None
+        readiness_error = None
         while ready_url and not ready and time.monotonic() < deadline:
             if process.poll() is not None:
                 break
@@ -431,15 +432,17 @@ class Workspace:
                     ready = response.status < 500
                 finally:
                     connection.close()
-            except (http.client.HTTPException, TimeoutError, OSError, ValueError):
+            except (http.client.HTTPException, TimeoutError, OSError, ValueError) as exc:
                 ready = False
+                readiness_error = f"{type(exc).__name__}: {exc}"
             if not ready:
                 time.sleep(0.2)
         if ready_url and not ready:
             status = self.process_status(process.pid)
             self.stop_process(process.pid)
             raise WorkspaceError(
-                f"Application did not become ready before timeout; process status: {status}"
+                "Application did not become ready before timeout; "
+                f"last readiness error: {readiness_error}; process status: {status}"
             )
         return {"pid": process.pid, "command": executable, "started": process.poll() is None, "ready": ready, "log_path": str(log_path.relative_to(self.root))}
 
