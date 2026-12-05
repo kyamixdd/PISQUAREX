@@ -1,5 +1,6 @@
 import difflib
 import hashlib
+import http.client
 import ipaddress
 import json
 import logging
@@ -13,9 +14,7 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import ClassVar
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import ProxyHandler, build_opener
 
 from ..security import PermissionManager
 
@@ -407,19 +406,32 @@ class Workspace:
         self.permissions.record("process_start", executable, "allow")
         deadline = time.monotonic() + timeout
         ready = ready_url is None
-        readiness_opener = build_opener(ProxyHandler({}))
         while ready_url and not ready and time.monotonic() < deadline:
             if process.poll() is not None:
                 break
             try:
-                with readiness_opener.open(
-                    ready_url,
+                parsed = urlsplit(ready_url)
+                port = parsed.port or (443 if parsed.scheme == "https" else 80)
+                connection_type = (
+                    http.client.HTTPSConnection
+                    if parsed.scheme == "https"
+                    else http.client.HTTPConnection
+                )
+                connection = connection_type(
+                    parsed.hostname,
+                    port,
                     timeout=min(1.0, max(0.1, deadline - time.monotonic())),
-                ) as response:
+                )
+                try:
+                    target = parsed.path or "/"
+                    if parsed.query:
+                        target = f"{target}?{parsed.query}"
+                    connection.request("GET", target)
+                    response = connection.getresponse()
                     ready = response.status < 500
-            except HTTPError as exc:
-                ready = exc.code < 500
-            except (URLError, TimeoutError, OSError):
+                finally:
+                    connection.close()
+            except (http.client.HTTPException, TimeoutError, OSError, ValueError):
                 ready = False
             if not ready:
                 time.sleep(0.2)

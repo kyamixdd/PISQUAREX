@@ -86,7 +86,7 @@ def test_local_application_launch_waits_for_readiness_and_stops(monkeypatch, tmp
         port = probe.getsockname()[1]
 
     launched = workspace.start_process(
-        f"python -m http.server {port} --bind 127.0.0.1",
+        f"python3 -m http.server {port} --bind 127.0.0.1",
         ready_url=f"http://127.0.0.1:{port}/",
         ready_timeout_seconds=10,
     )
