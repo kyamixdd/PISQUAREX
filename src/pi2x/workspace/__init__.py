@@ -407,7 +407,7 @@ class Workspace:
         self.permissions.record("process_start", executable, "allow")
         deadline = time.monotonic() + timeout
         ready = ready_url is None
-        while ready_url and time.monotonic() < deadline:
+        while ready_url and not ready and time.monotonic() < deadline:
             if process.poll() is not None:
                 break
             try:
