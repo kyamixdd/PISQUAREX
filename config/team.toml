@@ -1,0 +1,63 @@
+# Configuration for the PI²: X CLI and optional MCP runtime.
+[team]
+max_parallel_agents = 6
+max_tool_rounds_per_agent = 12
+max_plan_tasks = 20
+workspace = "."
+# Workspace changes are disabled unless this setting and local consent are both enabled.
+write_enabled = false
+
+[workflow]
+require_review = true
+require_tests_for_code_changes = true
+stop_on_blocker = false
+
+[quality_gates]
+require_independent_review = true
+require_tests_for_code_changes = true
+max_plan_tasks = 20
+
+[execution]
+max_runtime_seconds = 3600
+max_repair_attempts = 1
+max_tool_invocations = 200
+max_command_duration_seconds = 300
+shutdown_behavior = "stop"
+# Enable a cost cap only when the provider reports cost_usd or both token rates are configured.
+# max_model_cost_usd = 2.0
+# model_cost_input_per_million_usd = 2.0
+# model_cost_output_per_million_usd = 8.0
+
+[security]
+permission_level = "read-only"
+allowed_directories = ["."]
+allowed_commands = ["python", "python3", "pytest", "ruff", "mypy", "npm", "pnpm", "yarn", "bun", "git", "cargo", "go", "dotnet"]
+network_enabled = false
+browser_enabled = false
+allowed_browser_origins = []
+approval_required = ["workspace_write", "command_execute", "desktop_automation", "browser_automation", "mcp_connect", "mcp_tool_execute", "privileged_operation"]
+allowed_mcp_origins = []
+
+[mcp]
+enabled = false
+consent_env = "PI2X_MCP_CONSENT"
+consent_value = "I_ALLOW_MCP_SERVERS"
+tool_consent_env = "PI2X_MCP_TOOL_CONSENT"
+# Install `.[mcp-client]` to enable full JSON Schema validation for discovered tools.
+
+# Add one [[mcp.servers]] block per trusted server. Tools are never exposed for
+# execution unless individually listed in allowed_tools.
+# [[mcp.servers]]
+# name = "local-docs"
+# enabled = false
+# transport = "stdio"
+# command = "python"
+# args = ["-m", "my_mcp_server"]
+# cwd = "."
+# env = { API_TOKEN = "${ENV:MY_MCP_TOKEN}" }
+# allowed_tools = ["search_docs"]
+# approval_required = true
+#
+# For streamable HTTP use transport = "streamable-http", url = "https://...",
+# headers_env = { Authorization = "MY_MCP_AUTH_HEADER" }, and add its origin to
+# [security].allowed_mcp_origins with security.network_enabled = true.

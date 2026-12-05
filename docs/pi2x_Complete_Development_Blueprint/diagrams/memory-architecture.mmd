@@ -1,0 +1,24 @@
+flowchart TD
+ MC[Memory Core] --> AM[Agent Personal Namespaces]
+ MC --> SK[Shared Knowledge]
+ MC --> PM[Project Memory]
+ MC --> GM[Global Knowledge]
+ AM --> A1[Agent 001]
+ AM --> A2[Agent 002]
+ AM --> A50[Agent 050]
+ AM --> AD[Dynamic Agents]
+ A1 --> I[Identity]
+ A1 --> EP[Episodic]
+ A1 --> SE[Semantic]
+ A1 --> PR[Procedural]
+ A1 --> FA[Failure]
+ A1 --> EV[Evolution]
+ I --> DB[Persistent Local Storage]
+ EP --> DB
+ SE --> DB
+ PR --> DB
+ FA --> DB
+ EV --> DB
+ SK --> DB
+ PM --> DB
+ GM --> DB

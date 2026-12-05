@@ -1,0 +1,36 @@
+{
+  "benchmark_id": "pi2x-planning-v1",
+  "scope": "Plan structure and specialist-role coverage only; this does not measure implementation correctness or overall agent accuracy.",
+  "cases": [
+    {
+      "id": "api-validation",
+      "task": "In a Python REST service, add a POST endpoint that validates email and display-name fields, returns a stable error schema, and has regression tests for invalid and valid requests.",
+      "expected_agents": ["backend_engineer", "unit_test_engineer", "code_reviewer"]
+    },
+    {
+      "id": "database-migration",
+      "task": "Add a nullable `timezone` column to the user database model with a forward migration and rollback plan. Verify old records and both migration directions with integration tests.",
+      "expected_agents": ["database_engineer", "integration_test_engineer", "code_reviewer"]
+    },
+    {
+      "id": "accessible-responsive-form",
+      "task": "Build a responsive account form with inline validation, keyboard navigation, visible focus, accessible labels, and browser end-to-end coverage at mobile and desktop widths.",
+      "expected_agents": ["frontend_engineer", "accessibility_specialist", "e2e_test_engineer", "code_reviewer"]
+    },
+    {
+      "id": "secret-redaction",
+      "task": "Prevent API credentials from appearing in application logs and error responses. Add tests proving a token is redacted while useful error context remains.",
+      "expected_agents": ["security_engineer", "backend_engineer", "unit_test_engineer", "code_reviewer"]
+    },
+    {
+      "id": "documentation-only",
+      "task": "Correct the setup guide to match the current install and run commands. Do not change application code; verify every documented command against the repository.",
+      "expected_agents": ["documentation_engineer", "code_reviewer"]
+    },
+    {
+      "id": "upstream-timeout-recovery",
+      "task": "Make an API client handle upstream timeouts and transient 5xx responses with bounded retries, a total timeout budget, and deterministic integration tests.",
+      "expected_agents": ["api_integrator", "reliability_engineer", "integration_test_engineer", "code_reviewer"]
+    }
+  ]
+}

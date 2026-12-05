@@ -1,0 +1,36 @@
+{
+  "name": "pi2x-ide-model-bridge",
+  "displayName": "PI²: X IDE Model Bridge",
+  "description": "Connects PI²: X CLI to language models available in VS Code without exposing provider API keys.",
+  "version": "1.0.0",
+  "publisher": "pi2x",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "files": [
+    "extension.js",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "extensionKind": ["ui"],
+  "categories": ["Machine Learning"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "pi2x.startIdeModelBridge",
+        "title": "PI²: X: Start IDE Model Bridge"
+      },
+      {
+        "command": "pi2x.connectIdeModel",
+        "title": "PI²: X: Connect IDE Model"
+      },
+      {
+        "command": "pi2x.stopIdeModelBridge",
+        "title": "PI²: X: Stop IDE Model Bridge"
+      }
+    ]
+  }
+}

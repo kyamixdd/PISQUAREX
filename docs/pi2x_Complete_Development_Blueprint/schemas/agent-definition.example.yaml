@@ -1,0 +1,24 @@
+agent:
+  id: MUR-DYN-000001
+  name: Example Specialist
+  category: dynamic
+  status: AVAILABLE
+  version: 1.0.0
+  role: A narrowly scoped specialist responsibility
+  capabilities: [example-capability]
+  skills: [example-skill]
+  model_preferences:
+    preferred_profile: local-general
+    fallback_profile: configured-fallback
+  tools:
+    allowed: [workspace.read, tests.run]
+    approval_required: [workspace.write, terminal.execute]
+  memory:
+    namespace_id: MEM-MUR-DYN-000001
+    categories: [identity, episodic, semantic, procedural, failure, evolution]
+  evaluation:
+    benchmark_suite: specialist-baseline
+    require_independent_review: true
+  provenance:
+    created_by: MUR-BASE-019
+    creation_task_id: TASK-000001

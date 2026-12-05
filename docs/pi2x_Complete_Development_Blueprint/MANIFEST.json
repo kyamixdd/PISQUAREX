@@ -1,0 +1,33 @@
+{
+  "title": "PI²: X Complete Development Blueprint",
+  "status": "Proposed target architecture; not implementation evidence",
+  "documents": [
+    "PROJECT_STATUS.md",
+    "README.md",
+    "diagrams/agent-lifecycle.mmd",
+    "diagrams/engineering-loop.mmd",
+    "diagrams/evolution-cycle.mmd",
+    "diagrams/memory-architecture.mmd",
+    "diagrams/system-architecture.mmd",
+    "docs/01-product-concept.md",
+    "docs/02-autonomous-engineering.md",
+    "docs/03-agent-workforce.md",
+    "docs/04-memory-and-knowledge.md",
+    "docs/05-evolution-core.md",
+    "docs/06-models-and-providers.md",
+    "docs/07-tools-integrations-mcp.md",
+    "docs/08-repository-architecture.md",
+    "docs/09-configuration.md",
+    "docs/10-tui-and-cli.md",
+    "docs/11-security-and-permissions.md",
+    "docs/12-testing-reliability-release.md",
+    "docs/13-development-roadmap.md",
+    "docs/14-acceptance-criteria.md",
+    "docs/15-architecture-decisions.md",
+    "schemas/agent-definition.example.yaml",
+    "schemas/agent-lifecycle.example.json",
+    "schemas/config-agent.example.yaml",
+    "schemas/config-memory.example.yaml",
+    "schemas/work-record.example.json"
+  ]
+}

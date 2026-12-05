@@ -1,0 +1,11 @@
+flowchart TD
+ A[Specialist Need] --> B[Search Permanent Agents] --> C[Search Active Dynamic Agents]
+ C --> D[Search Archived Agents] --> E{Suitable agent?}
+ E -->|Yes| F[Reuse or Reactivate]
+ E -->|No| G[Agent Creator] --> H[Create Identity, Skills, Tools and Permissions]
+ H --> I[Create Personal Memory Namespace]
+ F --> J[Validate and Evaluate]
+ I --> J --> K[Assign Task] --> L[Record Work and Evaluate]
+ L --> M{Keep active?}
+ M -->|Yes| N[AVAILABLE]
+ M -->|No| O[ARCHIVE with history]

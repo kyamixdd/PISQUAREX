@@ -1,0 +1,42 @@
+name: "Publish PI²: X CLI"
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install build and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Verify CLI
+        run: |
+          python -m pytest -q
+          ruff check src/pi2x/cli src/pi2x/server.py tests/test_cli.py
+          python -m pi2x.cli --help
+          python -m pi2x.cli agents list
+      - name: Build wheel and source distribution
+        run: python scripts/build_distributions.py --check-reproducible --output-dir dist
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" dist/* --clobber
+          else
+            gh release create "$TAG_NAME" dist/* \
+              --title "PI²: X $TAG_NAME" \
+              --generate-notes
+          fi

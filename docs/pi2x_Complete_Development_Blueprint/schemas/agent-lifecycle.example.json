@@ -1,0 +1,18 @@
+{
+  "agent_id": "MUR-DYN-000001",
+  "state": "ARCHIVED",
+  "configuration_version": "1.1.0",
+  "created_at": "ISO-8601",
+  "last_active_at": "ISO-8601",
+  "archived_at": "ISO-8601",
+  "archive_reason": "Specialist task completed; retain for future reuse",
+  "memory_namespace_id": "MEM-MUR-DYN-000001",
+  "work_record_ids": [
+    "WORK-00000001"
+  ],
+  "version_history": [
+    "1.0.0",
+    "1.1.0"
+  ],
+  "reactivation_count": 0
+}

@@ -1,0 +1,21 @@
+flowchart TD
+ U[User] --> CLI[CLI] --> CORE[Core Application]
+ CLI --> TUI[Textual TUI]
+ CORE --> PRINCIPLE[Principle Orchestrator]
+ PRINCIPLE --> ORCH[Planning and Task Graph]
+ ORCH --> AR[Agent Runtime]
+ AR --> WF[50 Permanent plus Dynamic Agents]
+ AR <--> MEM[Memory Core]
+ AR <--> MR[Model Router]
+ AR <--> TR[Tool Runtime]
+ MR --> LOCAL[Local Providers]
+ MR --> CLOUD[Cloud Providers]
+ TR --> WS[Workspace and Execution]
+ TR --> INT[Integrations and MCP]
+ WS --> TEST[Testing and Verification]
+ MEM --> EVO[Evolution Core]
+ EVO --> BENCH[Benchmarks and Experiments]
+ SEC[Security and Permissions] -. governs .-> CORE
+ SEC -. governs .-> AR
+ SEC -. governs .-> TR
+ OBS[Monitoring, Logging and Recovery] --- CORE

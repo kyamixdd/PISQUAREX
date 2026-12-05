@@ -1,0 +1,57 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m compileall -q src tests evals scripts
+      - run: python -m pi2x.cli agents list
+      - run: ruff check .
+      - run: python evals/run_agent_quality_suite.py --help
+      - run: python evals/run_planning_benchmark.py --self-test
+      - run: python evals/agent_quality_suite.py evals/quality_suite_smoke_cases.json
+      - run: python -m pytest -q --junitxml=pytest-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: pytest-results.xml
+          if-no-files-found: warn
+      - name: Build CLI distributions
+        run: python scripts/build_distributions.py --check-reproducible --output-dir dist
+      - name: Install wheel and smoke-test from outside the checkout
+        shell: bash
+        run: |
+          python -m pip install --force-reinstall dist/*.whl
+          cd "$RUNNER_TEMP"
+          pi2x --version
+          pi2x agents list
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev,browser]"
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q tests/test_browser.py tests/e2e --junitxml=browser-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-browser-py311
+          path: browser-results.xml
+          if-no-files-found: warn

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.mypy_cache/
+.ruff_cache/
+artifacts/gui/
+*.egg-info/
+build/
+dist/
+
+# Local agent memory and session checkpoints
+.pi2x/

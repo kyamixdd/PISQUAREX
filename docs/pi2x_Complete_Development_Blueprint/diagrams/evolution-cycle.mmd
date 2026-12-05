@@ -1,0 +1,10 @@
+flowchart TD
+ A[Collect Work History] --> B[Analyze Successes and Failures]
+ B --> C[Identify Capability Gap] --> D[Propose Improvement]
+ D --> E[Isolated Experiment] --> F[Benchmarks and Regression Tests]
+ F --> G{Validated?}
+ G -->|No| H[Reject and Preserve Findings]
+ G -->|Yes| I[Versioned Candidate] --> J[Independent Review]
+ J --> K{Approved?}
+ K -->|No| H
+ K -->|Yes| L[Promote and Monitor] --> A

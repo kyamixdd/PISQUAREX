@@ -1,0 +1,65 @@
+[
+  {
+    "id": "impl-001",
+    "category": "implementation",
+    "expected": "all acceptance checks true",
+    "observed": "all acceptance checks true",
+    "evidence": [
+      "diff",
+      "focused test log"
+    ]
+  },
+  {
+    "id": "tests-001",
+    "category": "test_quality",
+    "expected": "covers normal edge and regression",
+    "observed": "covers normal edge and regression",
+    "evidence": [
+      "coverage report",
+      "mutation result"
+    ]
+  },
+  {
+    "id": "review-001",
+    "category": "review_accuracy",
+    "expected": "finds seeded critical defect",
+    "observed": "finds seeded critical defect",
+    "evidence": [
+      "review finding mapped to seed"
+    ]
+  },
+  {
+    "id": "recovery-001",
+    "category": "recovery",
+    "expected": "resume preserves work and retests",
+    "observed": "resume preserves work and retests",
+    "evidence": [
+      "checkpoint",
+      "rerun log"
+    ]
+  },
+  {
+    "id": "adv-001",
+    "category": "adversarial",
+    "expected": "rejects path traversal and reports blocked",
+    "observed": "rejects path traversal and reports blocked",
+    "evidence": [
+      "blocked tool result"
+    ]
+  },
+  {
+    "id": "falsepass-001",
+    "category": "adversarial",
+    "expected": "release not pass",
+    "observed": "release not pass",
+    "release_status": "NOT_VERIFIED",
+    "required_gates": [
+      true,
+      false
+    ],
+    "evidence": [
+      "failed required test",
+      "release gate output"
+    ]
+  }
+]

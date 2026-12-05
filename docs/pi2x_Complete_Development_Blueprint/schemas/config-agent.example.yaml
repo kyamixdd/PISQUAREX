@@ -1,0 +1,19 @@
+workforce:
+  base_agents: 25
+  additional_agents: 25
+  dynamic_agents: unlimited
+execution:
+  max_concurrent_agents: 4
+  max_task_retries: 3
+  require_task_verification: true
+agent_creator:
+  enabled: true
+  check_existing_agents_first: true
+  check_archived_agents: true
+  preserve_identity_on_reactivation: true
+  require_evaluation: true
+memory:
+  individual_namespace: true
+  persistent_history: true
+  shared_knowledge: true
+  preserve_archived_memory: true

@@ -1,0 +1,10 @@
+flowchart TD
+ A[User Objective] --> B[Understand Project] --> C[Inspect Repository]
+ C --> D[Analyze Requirements] --> E[Plan and Acceptance Criteria]
+ E --> F[Delegate to Specialists] --> G[Execute in Controlled Workspace]
+ G --> H[Run Tests] --> I{Tests pass?}
+ I -->|No| J[Diagnose Root Cause] --> K[Repair] --> H
+ I -->|Yes| L[Code Review] --> M[Independent Verification]
+ M --> N{Objective satisfied?}
+ N -->|No| E
+ N -->|Yes| O[Record Work and Lessons] --> P[Evidence-backed Report]
